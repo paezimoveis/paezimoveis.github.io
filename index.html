@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paez Imóveis — Imóveis na Vila Olímpia, Itaim, Brooklin, Vila Mariana e Mooca | São Paulo</title>
+<meta name="description" content="Paez Imóveis — compra, venda e locação de imóveis em São Paulo: Vila Olímpia, Itaim Bibi, Brooklin, Vila Mariana e Mooca. CRECI 48671-J.">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root{
+    --preto:#0b0b0b; --preto2:#161616; --laranja:#ff8a00; --amarelo:#ffc400;
+    --grad:linear-gradient(180deg,#ffc400,#ff8a00);
+    --fundo:#f7f5f1; --texto:#1b1b1b; --cinza:#6d6d6d; --borda:#e6e1d8; --raio:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1160px,92%);margin:0 auto}
+  .grad-txt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Topo */
+  header{background:var(--preto);color:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid #222}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+  .nav img{height:58px;display:block}
+  .menu{display:flex;gap:26px;font-size:.95rem}
+  .menu a{opacity:.85}.menu a:hover{opacity:1;color:var(--amarelo)}
+  .acoes{display:flex;gap:10px;align-items:center}
+  .btn{display:inline-block;border:none;cursor:pointer;border-radius:10px;padding:12px 22px;font-weight:700;font-size:.95rem;transition:.2s;text-align:center}
+  .btn-laranja{background:var(--grad);color:#1b1b1b}.btn-laranja:hover{filter:brightness(1.07)}
+  .btn-zap{background:#25d366;color:#fff}.btn-zap:hover{background:#1eb257}
+  .btn-contorno{background:transparent;border:2px solid var(--preto);color:var(--preto)}
+  .btn-contorno:hover{background:var(--preto);color:#fff}
+  .insta{width:42px;height:42px;border-radius:10px;border:1px solid #333;display:flex;align-items:center;justify-content:center}
+  .insta:hover{border-color:var(--laranja)}
+  .hamb{display:none;background:none;border:none;color:#fff;font-size:1.7rem;cursor:pointer}
+
+  /* Destaque */
+  .hero{background:radial-gradient(ellipse at 70% 0%,#2a1a05 0%,var(--preto) 60%);color:#fff;padding:80px 0 130px;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.12;max-width:720px;position:relative;z-index:2}
+  .hero p{margin-top:16px;font-size:1.1rem;opacity:.85;max-width:580px;position:relative;z-index:2}
+  .hero .bairros-hero{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
+  .hero .bairros-hero span{border:1px solid #3a2a10;background:rgba(255,138,0,.08);color:#ffd27a;padding:5px 12px;border-radius:999px;font-size:.85rem}
+  .skyline{position:absolute;right:-20px;bottom:40px;width:min(640px,70%);opacity:.55;z-index:1}
+
+  /* Busca */
+  .busca{background:#fff;border-radius:var(--raio);box-shadow:0 14px 40px rgba(0,0,0,.18);padding:22px;margin-top:-70px;position:relative;z-index:5}
+  .abas{display:flex;gap:8px;margin-bottom:16px}
+  .aba{padding:8px 18px;border-radius:999px;border:1px solid var(--borda);background:#fff;cursor:pointer;font-weight:600;color:var(--cinza)}
+  .aba.ativa{background:var(--preto);color:#fff;border-color:var(--preto)}
+  .campos{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px}
+  .campos label{font-size:.75rem;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.5px}
+  .campos select,.campos input{width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--borda);border-radius:10px;font-size:.95rem;background:#fff}
+  .campos .btn{align-self:end;height:44px}
+
+  /* Seções */
+  section{padding:70px 0}
+  .titulo{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+  h2{font-size:1.9rem;line-height:1.2}
+  .titulo p{color:var(--cinza)}
+  .sobretitulo{color:var(--laranja);font-weight:800;text-transform:uppercase;font-size:.8rem;letter-spacing:1.5px;margin-bottom:4px}
+
+  /* Cards */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+  .card{background:#fff;border-radius:var(--raio);overflow:hidden;border:1px solid var(--borda);cursor:pointer;transition:.25s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+  .foto{height:200px;position:relative;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(160deg,#1e1e1e,#3b2a12)}
+  .selo{position:absolute;top:12px;left:12px;background:var(--grad);color:#1b1b1b;font-size:.72rem;font-weight:800;padding:5px 10px;border-radius:6px;text-transform:uppercase}
+  .selo.aluguel{background:#fff;color:#1b1b1b}
+  .info{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .tipo{font-size:.78rem;color:var(--laranja);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+  .info h3{font-size:1.08rem}
+  .local{color:var(--cinza);font-size:.9rem}
+  .carac{display:flex;gap:14px;font-size:.85rem;color:var(--cinza);border-top:1px solid var(--borda);padding-top:10px;margin-top:auto;flex-wrap:wrap}
+  .preco{font-size:1.35rem;font-weight:800}
+  .preco small{font-size:.8rem;color:var(--cinza);font-weight:500}
+  .vazio{grid-column:1/-1;text-align:center;padding:50px;color:var(--cinza);background:#fff;border-radius:var(--raio);border:1px dashed var(--borda)}
+
+  /* Bairros */
+  .bairros{background:#fff}
+  .grade-bairros{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .bairro{background:var(--preto);color:#fff;border-radius:var(--raio);padding:22px 18px;cursor:pointer;transition:.25s;position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
+  .bairro::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+  .bairro:hover{transform:translateY(-4px)}
+  .bairro h3{font-size:1.15rem}
+  .bairro p{font-size:.85rem;opacity:.75;margin-top:6px}
+  .bairro .qtd{font-size:.8rem;color:var(--amarelo);margin-top:10px;font-weight:700}
+
+  /* Captação */
+  .captacao{background:var(--preto);color:#fff}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .captacao h2{margin:4px 0 14px}
+  .captacao ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+  .captacao li::before{content:"✓  ";color:var(--amarelo);font-weight:800}
+  form.cartao{background:#fff;color:var(--texto);padding:28px;border-radius:var(--raio);display:grid;gap:12px}
+  form.cartao input,form.cartao select,form.cartao textarea{width:100%;padding:11px 12px;border:1px solid var(--borda);border-radius:10px;font:inherit}
+  .linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* Sobre */
+  .sobre p{color:#444;margin-top:12px}
+  .difs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .dif{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:20px}
+  .dif b{display:block;margin:6px 0 4px}
+  .dif span{color:var(--cinza);font-size:.9rem}
+  .dif i{font-style:normal;font-size:1.5rem}
+
+  /* Rodapé */
+  footer{background:var(--preto);color:#bdbdbd;padding:50px 0 24px;font-size:.92rem}
+  .rodape{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+  footer img{height:80px}
+  footer h4{color:#fff;margin-bottom:10px}
+  footer a:hover{color:var(--amarelo)}
+  .creditos{border-top:1px solid #222;margin-top:30px;padding-top:18px;text-align:center;font-size:.8rem;opacity:.7}
+
+  .zap-flutuante{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:60}
+
+  /* Janela do imóvel */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal.aberto{display:flex}
+  .janela{background:#fff;border-radius:var(--raio);max-width:900px;width:100%;max-height:92vh;overflow:auto;position:relative}
+  .fechar{position:absolute;top:12px;right:12px;background:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .galeria{height:340px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;background:linear-gradient(160deg,#1e1e1e,#3b2a12)}
+  .galeria .seta{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.2rem}
+  .esq{left:14px}.dir{right:14px}
+  .contador{position:absolute;bottom:12px;right:14px;background:rgba(0,0,0,.6);color:#fff;font-size:.8rem;padding:4px 10px;border-radius:999px}
+  .detalhe{padding:26px;display:grid;grid-template-columns:1.6fr 1fr;gap:26px}
+  .detalhe h2{font-size:1.5rem}
+  .detalhe .carac{border:none;padding:0;margin:14px 0}
+  .detalhe .carac span{background:var(--fundo);padding:6px 12px;border-radius:8px}
+  .lateral{background:var(--fundo);border-radius:var(--raio);padding:20px;display:flex;flex-direction:column;gap:10px;align-self:start}
+  .ref{font-size:.8rem;color:var(--cinza)}
+
+  .foto img,.galeria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .aviso-demo{display:none;background:#fff3d6;color:#7a5200;font-size:.85rem;text-align:center;padding:8px}
+
+  @media (max-width:960px){
+    .menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--preto);flex-direction:column;padding:18px 4%;gap:14px;border-bottom:1px solid #222}
+    .menu.aberto{display:flex}
+    .hamb{display:block}
+    .acoes .btn-zap,.acoes .insta{display:none}
+    .campos{grid-template-columns:1fr 1fr}
+    .campos .btn{grid-column:1/-1}
+    .duas,.detalhe{grid-template-columns:1fr}
+    .rodape{grid-template-columns:1fr 1fr}
+    .grade-bairros{grid-template-columns:1fr 1fr}
+    .galeria{height:240px}
+    .skyline{width:95%;opacity:.25}
+  }
+  @media (max-width:520px){.difs,.rodape{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="aviso-demo" id="avisoDemo">Versão de demonstração: os imóveis abaixo são exemplos e serão trocados pelos anúncios reais.</div>
+
+<header>
+  <div class="container nav">
+    <a href="#"><img src="img/logo.png" alt="Paez Imóveis"></a>
+    <nav class="menu" id="menu" onclick="if(event.target.tagName==='A')this.classList.remove('aberto')">
+      <a href="#imoveis">Imóveis</a>
+      <a href="#bairros">Bairros</a>
+      <a href="#anuncie">Anuncie seu imóvel</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="acoes">
+      <a class="insta" href="https://instagram.com/paez.imoveis" target="_blank" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc400" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ffc400"/></svg></a>
+      <a class="btn btn-zap" id="zapTopo" target="_blank">WhatsApp</a>
+      <button class="hamb" onclick="menu.classList.toggle('aberto')" aria-label="Abrir menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="skyline" viewBox="0 0 600 260" fill="none" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
+    <polyline stroke="url(#g)" stroke-width="3" points="0,260 0,180 20,180 20,160 45,160 45,120 70,95 95,108 95,140 110,140 110,118 160,80 200,110 200,150 225,150 225,60 250,52 255,10 262,52 290,65 290,110 320,110 320,40 340,40 340,0 420,40 420,130 440,130 440,70 470,60 475,20 482,60 505,68 505,140 520,140 520,90 560,82 585,98 585,140 600,140 600,260"/>
+  </svg>
+  <div class="container">
+    <h1>Seu próximo endereço na <span class="grad-txt">Zona Sul e Leste</span> de São Paulo.</h1>
+    <p>Compra, venda e locação de imóveis residenciais e comerciais, com atendimento próximo de quem conhece cada rua da região.</p>
+    <div class="bairros-hero"><span>Vila Olímpia</span><span>Itaim Bibi</span><span>Brooklin</span><span>Vila Mariana</span><span>Mooca</span></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="busca">
+    <div class="abas">
+      <button class="aba ativa" data-fin="">Todos</button>
+      <button class="aba" data-fin="venda">Comprar</button>
+      <button class="aba" data-fin="aluguel">Alugar</button>
+    </div>
+    <div class="campos">
+      <div><label>Tipo</label><select id="fTipo"><option value="">Todos</option></select></div>
+      <div><label>Bairro</label><select id="fBairro"><option value="">Todos</option></select></div>
+      <div><label>Dormitórios</label><select id="fQuartos"><option value="0">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+      <div><label>Preço até</label><input id="fPreco" type="number" placeholder="R$ sem limite" min="0" step="1000"></div>
+      <button class="btn btn-laranja" onclick="filtrar();imoveis.scrollIntoView({behavior:'smooth'})">Buscar</button>
+    </div>
+  </div>
+</div>
+
+<section id="imoveis">
+  <div class="container">
+    <div class="titulo">
+      <div><div class="sobretitulo">Nossa carteira</div><h2>Imóveis disponíveis</h2></div>
+      <p id="contagem"></p>
+    </div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+<section class="bairros" id="bairros">
+  <div class="container">
+    <div class="titulo"><div><div class="sobretitulo">Onde atuamos</div><h2>Bairros que conhecemos de perto</h2></div><p>Clique em um bairro para ver os imóveis.</p></div>
+    <div class="grade-bairros" id="gradeBairros"></div>
+  </div>
+</section>
+
+<section class="captacao" id="anuncie">
+  <div class="container duas">
+    <div>
+      <div class="sobretitulo">Para proprietários</div>
+      <h2>Quer vender ou alugar seu imóvel?</h2>
+      <p style="opacity:.85">Receba uma avaliação gratuita, baseada em imóveis comparáveis da sua região. Cuidamos de fotos, divulgação, visitas e documentação até a assinatura.</p>
+      <ul>
+        <li>Avaliação de mercado sem custo e sem compromisso</li>
+        <li>Divulgação no site, Instagram e principais portais</li>
+        <li>Visitas acompanhadas e clientes pré-qualificados</li>
+        <li>Suporte com documentação e contrato</li>
+      </ul>
+    </div>
+    <form class="cartao" onsubmit="enviarCaptacao(event)">
+      <h3>Avaliação gratuita</h3>
+      <input name="nome" placeholder="Seu nome" required>
+      <div class="linha">
+        <input name="telefone" placeholder="WhatsApp" required>
+        <select name="finalidade"><option>Quero vender</option><option>Quero alugar</option></select>
+      </div>
+      <div class="linha">
+        <select name="tipo"><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Comercial</option></select>
+        <select name="bairro"><option>Vila Olímpia</option><option>Itaim Bibi</option><option>Brooklin</option><option>Vila Mariana</option><option>Mooca</option><option>Outro bairro</option></select>
+      </div>
+      <textarea name="obs" rows="3" placeholder="Conte um pouco sobre o imóvel (metragem, dormitórios, vagas...)"></textarea>
+      <button class="btn btn-laranja">Quero avaliar meu imóvel</button>
+    </form>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="container duas">
+    <div>
+      <div class="sobretitulo">Sobre nós</div>
+      <h2>Paez Imóveis</h2>
+      <p>A Paez Imóveis é uma imobiliária paulistana focada em poucos bairros, e por isso conhece cada um deles a fundo: Vila Olímpia, Itaim Bibi, Brooklin, Vila Mariana e Mooca.</p>
+      <p>Atendemos quem quer comprar, vender ou alugar com transparência e agilidade, desde a primeira conversa até a entrega das chaves. Cada cliente fala diretamente com um corretor que acompanha o negócio do início ao fim.</p>
+      <p style="font-size:.85rem;color:var(--cinza)">CRECI 48671-J</p>
+    </div>
+    <div class="difs">
+      <div class="dif"><i>📍</i><b>Especialistas na região</b><span>Atuação concentrada em 5 bairros de São Paulo.</span></div>
+      <div class="dif"><i>🤝</i><b>Atendimento direto</b><span>Um corretor dedicado do início ao fim.</span></div>
+      <div class="dif"><i>📊</i><b>Preço certo</b><span>Avaliação com base em dados reais de mercado.</span></div>
+      <div class="dif"><i>📄</i><b>Segurança jurídica</b><span>Apoio com documentação e contrato.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="container">
+    <div class="rodape">
+      <div>
+        <img src="img/logo.png" alt="Paez Imóveis">
+        <p style="margin-top:10px">Compra, venda e locação de imóveis em São Paulo/SP.<br>CRECI 48671-J</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p><a id="zapRodape" target="_blank">WhatsApp: (11) 3045-5111</a><br>
+        <a href="mailto:fabiopaez@paezimoveis.com.br">fabiopaez@paezimoveis.com.br</a></p>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <p><a href="https://instagram.com/paez.imoveis" target="_blank">Instagram: @paez.imoveis</a></p>
+      </div>
+      <div>
+        <h4>Atuação</h4>
+        <p>Vila Olímpia · Itaim Bibi · Brooklin · Vila Mariana · Mooca<br>São Paulo/SP</p>
+      </div>
+    </div>
+    <div class="creditos">© <span id="ano"></span> Paez Imóveis · CRECI 48671-J · Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a class="zap-flutuante" id="zapFlut" target="_blank" aria-label="Falar no WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<div class="modal" id="modal" onclick="if(event.target===this)fecharImovel()"><div class="janela" id="janela"></div></div>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+const WHATSAPP = "551130455111";
+
+const BAIRROS = [
+  {nome:"Vila Olímpia", desc:"Polo corporativo, restaurantes e vida noturna."},
+  {nome:"Itaim Bibi",   desc:"Alto padrão, perto da Faria Lima e do Ibirapuera."},
+  {nome:"Brooklin",     desc:"Residencial, arborizado e bem servido de comércio."},
+  {nome:"Vila Mariana", desc:"Metrô, parques, escolas e tradição."},
+  {nome:"Mooca",        desc:"Bairro tradicional, casas amplas e muita história."}
+];
+
+/* ===== IMÓVEIS =====
+   Os anúncios ficam no arquivo imoveis.json.
+   As fotos de cada imóvel ficam em fotos/<código>/ (ex.: fotos/PZ101/1.jpg) */
+let IMOVEIS = [];
+
+/* ===== FUNÇÕES ===== */
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const zap=msg=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+let finalidade="";
+
+function preencherFiltros(){
+  [...new Set(IMOVEIS.map(i=>i.tipo))].sort().forEach(t=>fTipo.add(new Option(t,t)));
+  BAIRROS.forEach(b=>fBairro.add(new Option(b.nome,b.nome)));
+  gradeBairros.innerHTML=BAIRROS.map(b=>{const n=IMOVEIS.filter(i=>i.bairro===b.nome).length;
+    return `<div class="bairro" onclick="verBairro('${b.nome}')"><h3>${b.nome}</h3><p>${b.desc}</p><div class="qtd">${n} imóve${n===1?"l":"is"} →</div></div>`}).join("");
+}
+function verBairro(b){fBairro.value=b;filtrar();imoveis.scrollIntoView({behavior:"smooth"})}
+
+const ICONES={Apartamento:"🏢",Casa:"🏡",Studio:"🏢",Cobertura:"🏙️",Comercial:"🏬",Terreno:"🌳"};
+const icone=i=>ICONES[i.tipo]||"🏠";
+const fotos=i=>i.fotos||[];
+const fotoUrl=(i,n)=>`fotos/${i.cod}/${fotos(i)[n]}`;
+const capa=i=>fotos(i).length?`<img src="${fotoUrl(i,0)}" alt="${i.titulo}" loading="lazy">`:icone(i);
+
+function caracteristicas(i){
+  const c=[];
+  if(i.quartos)c.push(`🛏 ${i.quartos} dorm.`);
+  if(i.vagas)c.push(`🚗 ${i.vagas} vaga${i.vagas>1?"s":""}`);
+  c.push(`📐 ${i.area} m²`);
+  return c;
+}
+const precoHtml=i=>`${brl(i.preco)}${i.fin==="aluguel"?" <small>/mês</small>":""}`;
+
+function filtrar(){
+  const t=fTipo.value,b=fBairro.value,q=+fQuartos.value,p=+fPreco.value||Infinity;
+  const lista=IMOVEIS.filter(i=>(!finalidade||i.fin===finalidade)&&(!t||i.tipo===t)&&(!b||i.bairro===b)&&i.quartos>=q&&i.preco<=p);
+  contagem.textContent=`${lista.length} imóve${lista.length===1?"l encontrado":"is encontrados"}`;
+  grade.innerHTML=lista.length?lista.map(i=>`
+    <article class="card" onclick="abrirImovel('${i.cod}')">
+      <div class="foto">${capa(i)}<span class="selo ${i.fin}">${i.fin==="venda"?"Venda":"Aluguel"}</span></div>
+      <div class="info">
+        <div class="tipo">${i.tipo}</div>
+        <h3>${i.titulo}</h3>
+        <div class="local">📍 ${i.bairro}, São Paulo</div>
+        <div class="preco">${precoHtml(i)}</div>
+        <div class="carac">${caracteristicas(i).map(c=>`<span>${c}</span>`).join("")}</div>
+      </div>
+    </article>`).join(""):`<div class="vazio">Nenhum imóvel com esses filtros no momento.<br><a href="${zap("Olá! Procuro um imóvel e não encontrei no site.")}" target="_blank" style="color:var(--laranja);font-weight:700">Fale com um corretor: encontramos para você.</a></div>`;
+}
+
+let fotoAtual=0,imovelAberto=null;
+function abrirImovel(cod){
+  const i=IMOVEIS.find(x=>x.cod===cod);fotoAtual=0;imovelAberto=i;
+  const n=fotos(i).length;
+  const c=caracteristicas(i);if(i.suites)c.splice(1,0,`🛁 ${i.suites} suíte${i.suites>1?"s":""}`);if(i.banheiros)c.push(`🚿 ${i.banheiros} banh.`);
+  janela.innerHTML=`
+    <button class="fechar" onclick="fecharImovel()">×</button>
+    <div class="galeria" id="gal">${n?`<img id="fotoGal" src="${fotoUrl(i,0)}" alt="${i.titulo}">`:icone(i)}
+      ${n>1?`<button class="seta esq" onclick="trocarFoto(-1)">‹</button>
+      <button class="seta dir" onclick="trocarFoto(1)">›</button>
+      <span class="contador" id="cont">1 / ${n}</span>`:""}</div>
+    <div class="detalhe">
+      <div>
+        <div class="tipo">${i.tipo} · ${i.fin==="venda"?"Venda":"Aluguel"}</div>
+        <h2>${i.titulo}</h2>
+        <div class="local">📍 ${i.bairro}, São Paulo/SP</div>
+        <div class="carac">${c.map(x=>`<span>${x}</span>`).join("")}</div>
+        <p>${i.desc}</p>
+      </div>
+      <div class="lateral">
+        <div class="preco">${precoHtml(i)}</div>
+        <div class="ref">Código: ${i.cod}</div>
+        <a class="btn btn-zap" target="_blank" href="${zap(`Olá! Tenho interesse no imóvel ${i.cod}: ${i.titulo} (${i.bairro}).`)}">Tenho interesse</a>
+        <a class="btn btn-contorno" target="_blank" href="${zap(`Olá! Gostaria de agendar uma visita ao imóvel ${i.cod} (${i.bairro}).`)}">Agendar visita</a>
+      </div>
+    </div>`;
+  modal.classList.add("aberto");document.body.style.overflow="hidden";
+}
+function trocarFoto(d){
+  const t=fotos(imovelAberto).length;fotoAtual=(fotoAtual+d+t)%t;
+  fotoGal.src=fotoUrl(imovelAberto,fotoAtual);cont.textContent=`${fotoAtual+1} / ${t}`;
+}
+function fecharImovel(){modal.classList.remove("aberto");document.body.style.overflow=""}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")fecharImovel();
+  if(modal.classList.contains("aberto")&&imovelAberto&&fotos(imovelAberto).length>1){
+    if(e.key==="ArrowRight")trocarFoto(1);if(e.key==="ArrowLeft")trocarFoto(-1);
+  }
+});
+
+function enviarCaptacao(e){
+  e.preventDefault();const f=new FormData(e.target);
+  window.open(zap(`Olá! Quero uma avaliação gratuita do meu imóvel.\nNome: ${f.get("nome")}\nWhatsApp: ${f.get("telefone")}\n${f.get("finalidade")}: ${f.get("tipo")} em ${f.get("bairro")}\n${f.get("obs")||""}`),"_blank");
+}
+
+document.querySelectorAll(".aba").forEach(a=>a.onclick=()=>{document.querySelectorAll(".aba").forEach(x=>x.classList.remove("ativa"));a.classList.add("ativa");finalidade=a.dataset.fin;filtrar()});
+zapTopo.href=zapFlut.href=zapRodape.href=zap("Olá! Vim pelo site da Paez Imóveis.");
+ano.textContent=new Date().getFullYear();
+fetch("imoveis.json",{cache:"no-cache"}).then(r=>r.json()).then(lista=>{
+  IMOVEIS=lista.filter(i=>i.ativo!==false);
+  if(IMOVEIS.some(i=>i.exemplo))avisoDemo.style.display="block";
+  preencherFiltros();filtrar();
+}).catch(()=>{grade.innerHTML=`<div class="vazio">Não foi possível carregar os imóveis agora. Fale conosco pelo WhatsApp.</div>`});
+</script>
+</body>
+</html>
