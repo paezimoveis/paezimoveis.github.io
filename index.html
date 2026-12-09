@@ -326,7 +326,7 @@ function preencherFiltros(){
 }
 function verBairro(b){fBairro.value=b;filtrar();imoveis.scrollIntoView({behavior:"smooth"})}
 
-const ICONES={Apartamento:"🏢",Casa:"🏡",Studio:"🏢",Cobertura:"🏙️",Comercial:"🏬",Terreno:"🌳"};
+const ICONES={Apartamento:"🏢",Casa:"🏡","Casa de vila":"🏡",Studio:"🏢",Cobertura:"🏙️",Comercial:"🏬",Terreno:"🌳"};
 const icone=i=>ICONES[i.tipo]||"🏠";
 const fotos=i=>i.fotos||[];
 const fotoUrl=(i,n)=>`fotos/${i.cod}/${fotos(i)[n]}`;
@@ -339,15 +339,17 @@ function caracteristicas(i){
   c.push(`📐 ${i.area} m²`);
   return c;
 }
-const precoHtml=i=>`${brl(i.preco)}${i.fin==="aluguel"?" <small>/mês</small>":""}`;
+const precoHtml=i=>i.preco?`${brl(i.preco)}${i.fin==="aluguel"?" <small>/mês</small>":""}`:"Sob consulta";
+const seloHtml=i=>i.fin?`<span class="selo ${i.fin}">${i.fin==="venda"?"Venda":"Aluguel"}</span>`:"";
+const finTxt=i=>i.fin==="venda"?" · Venda":i.fin==="aluguel"?" · Aluguel":"";
 
 function filtrar(){
   const t=fTipo.value,b=fBairro.value,q=+fQuartos.value,p=+fPreco.value||Infinity;
-  const lista=IMOVEIS.filter(i=>(!finalidade||i.fin===finalidade)&&(!t||i.tipo===t)&&(!b||i.bairro===b)&&i.quartos>=q&&i.preco<=p);
+  const lista=IMOVEIS.filter(i=>(!finalidade||i.fin===finalidade)&&(!t||i.tipo===t)&&(!b||i.bairro===b)&&(i.quartos||0)>=q&&(p===Infinity||(i.preco&&i.preco<=p)));
   contagem.textContent=`${lista.length} imóve${lista.length===1?"l encontrado":"is encontrados"}`;
   grade.innerHTML=lista.length?lista.map(i=>`
     <article class="card" onclick="abrirImovel('${i.cod}')">
-      <div class="foto">${capa(i)}<span class="selo ${i.fin}">${i.fin==="venda"?"Venda":"Aluguel"}</span></div>
+      <div class="foto">${capa(i)}${seloHtml(i)}</div>
       <div class="info">
         <div class="tipo">${i.tipo}</div>
         <h3>${i.titulo}</h3>
@@ -371,7 +373,7 @@ function abrirImovel(cod){
       <span class="contador" id="cont">1 / ${n}</span>`:""}</div>
     <div class="detalhe">
       <div>
-        <div class="tipo">${i.tipo} · ${i.fin==="venda"?"Venda":"Aluguel"}</div>
+        <div class="tipo">${i.tipo}${finTxt(i)}</div>
         <h2>${i.titulo}</h2>
         <div class="local">📍 ${i.bairro}, São Paulo/SP</div>
         <div class="carac">${c.map(x=>`<span>${x}</span>`).join("")}</div>
