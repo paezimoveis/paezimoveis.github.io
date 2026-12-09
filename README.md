@@ -1,6 +1,6 @@
 # Site da Paez Imóveis
 
-Site da Paez Imóveis: compra, venda e locação em Vila Olímpia, Itaim Bibi, Brooklin, Vila Mariana e Mooca (São Paulo/SP). CRECI 48671-J.
+Site da Paez Imóveis: compra, venda e locação em Vila Olímpia, Itaim Bibi, Brooklin, Moema, Vila Mariana e Mooca (São Paulo/SP). CRECI 48671-J.
 
 Endereço de teste: https://paezimoveis.github.io
 

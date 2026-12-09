@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paez Imóveis — Imóveis na Vila Olímpia, Itaim, Brooklin, Vila Mariana e Mooca | São Paulo</title>
-<meta name="description" content="Paez Imóveis — compra, venda e locação de imóveis em São Paulo: Vila Olímpia, Itaim Bibi, Brooklin, Vila Mariana e Mooca. CRECI 48671-J.">
+<title>Paez Imóveis — Imóveis na Vila Olímpia, Itaim, Brooklin, Moema, Vila Mariana e Mooca | São Paulo</title>
+<meta name="description" content="Paez Imóveis — compra, venda e locação de imóveis em São Paulo: Vila Olímpia, Itaim Bibi, Brooklin, Moema, Vila Mariana e Mooca. CRECI 48671-J.">
 <link rel="icon" href="img/favicon.png">
 <style>
   :root{
@@ -78,7 +78,7 @@
 
   /* Bairros */
   .bairros{background:#fff}
-  .grade-bairros{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .grade-bairros{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .bairro{background:var(--preto);color:#fff;border-radius:var(--raio);padding:22px 18px;cursor:pointer;transition:.25s;position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
   .bairro::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
   .bairro:hover{transform:translateY(-4px)}
@@ -180,7 +180,7 @@
   <div class="container">
     <h1>Seu próximo endereço na <span class="grad-txt">Zona Sul e Leste</span> de São Paulo.</h1>
     <p>Compra, venda e locação de imóveis residenciais e comerciais, com atendimento próximo de quem conhece cada rua da região.</p>
-    <div class="bairros-hero"><span>Vila Olímpia</span><span>Itaim Bibi</span><span>Brooklin</span><span>Vila Mariana</span><span>Mooca</span></div>
+    <div class="bairros-hero"><span>Vila Olímpia</span><span>Itaim Bibi</span><span>Brooklin</span><span>Moema</span><span>Vila Mariana</span><span>Mooca</span></div>
   </div>
 </div>
 
@@ -240,7 +240,7 @@
       </div>
       <div class="linha">
         <select name="tipo"><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Comercial</option></select>
-        <select name="bairro"><option>Vila Olímpia</option><option>Itaim Bibi</option><option>Brooklin</option><option>Vila Mariana</option><option>Mooca</option><option>Outro bairro</option></select>
+        <select name="bairro"><option>Vila Olímpia</option><option>Itaim Bibi</option><option>Brooklin</option><option>Moema</option><option>Vila Mariana</option><option>Mooca</option><option>Outro bairro</option></select>
       </div>
       <textarea name="obs" rows="3" placeholder="Conte um pouco sobre o imóvel (metragem, dormitórios, vagas...)"></textarea>
       <button class="btn btn-laranja">Quero avaliar meu imóvel</button>
@@ -253,12 +253,12 @@
     <div>
       <div class="sobretitulo">Sobre nós</div>
       <h2>Paez Imóveis</h2>
-      <p>A Paez Imóveis é uma imobiliária paulistana focada em poucos bairros, e por isso conhece cada um deles a fundo: Vila Olímpia, Itaim Bibi, Brooklin, Vila Mariana e Mooca.</p>
+      <p>A Paez Imóveis é uma imobiliária paulistana focada em poucos bairros, e por isso conhece cada um deles a fundo: Vila Olímpia, Itaim Bibi, Brooklin, Moema, Vila Mariana e Mooca.</p>
       <p>Atendemos quem quer comprar, vender ou alugar com transparência e agilidade, desde a primeira conversa até a entrega das chaves. Cada cliente fala diretamente com um corretor que acompanha o negócio do início ao fim.</p>
       <p style="font-size:.85rem;color:var(--cinza)">CRECI 48671-J</p>
     </div>
     <div class="difs">
-      <div class="dif"><i>📍</i><b>Especialistas na região</b><span>Atuação concentrada em 5 bairros de São Paulo.</span></div>
+      <div class="dif"><i>📍</i><b>Especialistas na região</b><span>Atuação concentrada em 6 bairros de São Paulo.</span></div>
       <div class="dif"><i>🤝</i><b>Atendimento direto</b><span>Um corretor dedicado do início ao fim.</span></div>
       <div class="dif"><i>📊</i><b>Preço certo</b><span>Avaliação com base em dados reais de mercado.</span></div>
       <div class="dif"><i>📄</i><b>Segurança jurídica</b><span>Apoio com documentação e contrato.</span></div>
@@ -284,7 +284,7 @@
       </div>
       <div>
         <h4>Atuação</h4>
-        <p>Vila Olímpia · Itaim Bibi · Brooklin · Vila Mariana · Mooca<br>São Paulo/SP</p>
+        <p>Vila Olímpia · Itaim Bibi · Brooklin · Moema · Vila Mariana · Mooca<br>São Paulo/SP</p>
       </div>
     </div>
     <div class="creditos">© <span id="ano"></span> Paez Imóveis · CRECI 48671-J · Todos os direitos reservados.</div>
@@ -305,6 +305,7 @@ const BAIRROS = [
   {nome:"Vila Olímpia", desc:"Polo corporativo, restaurantes e vida noturna."},
   {nome:"Itaim Bibi",   desc:"Alto padrão, perto da Faria Lima e do Ibirapuera."},
   {nome:"Brooklin",     desc:"Residencial, arborizado e bem servido de comércio."},
+  {nome:"Moema",        desc:"Arborizado, perto do Ibirapuera, comércio e metrô."},
   {nome:"Vila Mariana", desc:"Metrô, parques, escolas e tradição."},
   {nome:"Mooca",        desc:"Bairro tradicional, casas amplas e muita história."}
 ];
