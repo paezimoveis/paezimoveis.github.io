@@ -1,5 +1,37 @@
 [
   {
+    "cod": "AP0001",
+    "fin": "venda",
+    "tipo": "Apartamento",
+    "titulo": "Apartamento com 2 suítes e varanda com vista",
+    "bairro": "",
+    "preco": 820000,
+    "condominio": 1237,
+    "iptu": 63,
+    "quartos": 2,
+    "suites": 2,
+    "banheiros": 2,
+    "vagas": 1,
+    "area": 65,
+    "desc": "Apartamento de 65 m² com 2 dormitórios, ambos suítes, e 1 vaga de garagem. Sala clara com porta de vidro para a varanda, que tem vista aberta da cidade. Cozinha com armários planejados e adega. Dormitórios com armários embutidos e piso cerâmico em todo o apartamento. Desocupado, pronto para mudar. O condomínio tem área externa com jardim e churrasqueira, salão de festas e espaço fitness.",
+    "fotos": [
+      "01.jpg",
+      "02.jpg",
+      "03.jpg",
+      "04.jpg",
+      "05.jpg",
+      "06.jpg",
+      "07.jpg",
+      "08.jpg",
+      "09.jpg",
+      "10.jpg",
+      "11.jpg",
+      "12.jpg",
+      "13.jpg",
+      "14.jpg"
+    ]
+  },
+  {
     "cod": "VL0003",
     "fin": "",
     "tipo": "Casa de vila",

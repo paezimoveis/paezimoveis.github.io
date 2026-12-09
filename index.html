@@ -119,7 +119,7 @@
   .modal.aberto{display:flex}
   .janela{background:#fff;border-radius:var(--raio);max-width:900px;width:100%;max-height:92vh;overflow:auto;position:relative}
   .fechar{position:absolute;top:12px;right:12px;background:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-  .galeria{height:340px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;background:linear-gradient(160deg,#1e1e1e,#3b2a12)}
+  .galeria{height:min(62vh,520px);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;background:linear-gradient(160deg,#1e1e1e,#3b2a12)}
   .galeria .seta{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.2rem}
   .esq{left:14px}.dir{right:14px}
   .contador{position:absolute;bottom:12px;right:14px;background:rgba(0,0,0,.6);color:#fff;font-size:.8rem;padding:4px 10px;border-radius:999px}
@@ -131,6 +131,7 @@
   .ref{font-size:.8rem;color:var(--cinza)}
 
   .foto img,.galeria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .galeria img{object-fit:contain;background:#111}
   .aviso-demo{display:none;background:#fff3d6;color:#7a5200;font-size:.85rem;text-align:center;padding:8px}
 
   @media (max-width:960px){
@@ -341,6 +342,8 @@ function caracteristicas(i){
 }
 const precoHtml=i=>i.preco?`${brl(i.preco)}${i.fin==="aluguel"?" <small>/mês</small>":""}`:"Sob consulta";
 const seloHtml=i=>i.fin?`<span class="selo ${i.fin}">${i.fin==="venda"?"Venda":"Aluguel"}</span>`:"";
+const local=i=>i.bairro?`${i.bairro}, São Paulo`:"São Paulo";
+const taxas=i=>[i.condominio?`Condomínio: ${brl(i.condominio)}`:"",i.iptu?`IPTU: ${brl(i.iptu)}`:""].filter(Boolean).map(t=>`<div class="ref">${t}</div>`).join("");
 const finTxt=i=>i.fin==="venda"?" · Venda":i.fin==="aluguel"?" · Aluguel":"";
 
 function filtrar(){
@@ -353,7 +356,7 @@ function filtrar(){
       <div class="info">
         <div class="tipo">${i.tipo}</div>
         <h3>${i.titulo}</h3>
-        <div class="local">📍 ${i.bairro}, São Paulo</div>
+        <div class="local">📍 ${local(i)}</div>
         <div class="preco">${precoHtml(i)}</div>
         <div class="carac">${caracteristicas(i).map(c=>`<span>${c}</span>`).join("")}</div>
       </div>
@@ -375,15 +378,15 @@ function abrirImovel(cod){
       <div>
         <div class="tipo">${i.tipo}${finTxt(i)}</div>
         <h2>${i.titulo}</h2>
-        <div class="local">📍 ${i.bairro}, São Paulo/SP</div>
+        <div class="local">📍 ${local(i)}/SP</div>
         <div class="carac">${c.map(x=>`<span>${x}</span>`).join("")}</div>
         <p>${i.desc}</p>
       </div>
       <div class="lateral">
         <div class="preco">${precoHtml(i)}</div>
-        <div class="ref">Código: ${i.cod}</div>
-        <a class="btn btn-zap" target="_blank" href="${zap(`Olá! Tenho interesse no imóvel ${i.cod}: ${i.titulo} (${i.bairro}).`)}">Tenho interesse</a>
-        <a class="btn btn-contorno" target="_blank" href="${zap(`Olá! Gostaria de agendar uma visita ao imóvel ${i.cod} (${i.bairro}).`)}">Agendar visita</a>
+        ${taxas(i)}<div class="ref">Código: ${i.cod}</div>
+        <a class="btn btn-zap" target="_blank" href="${zap(`Olá! Tenho interesse no imóvel ${i.cod}: ${i.titulo} (${local(i)}).`)}">Tenho interesse</a>
+        <a class="btn btn-contorno" target="_blank" href="${zap(`Olá! Gostaria de agendar uma visita ao imóvel ${i.cod} (${local(i)}).`)}">Agendar visita</a>
       </div>
     </div>`;
   modal.classList.add("aberto");document.body.style.overflow="hidden";
