@@ -321,7 +321,7 @@ let finalidade="";
 
 function preencherFiltros(){
   [...new Set(IMOVEIS.map(i=>i.tipo))].sort().forEach(t=>fTipo.add(new Option(t,t)));
-  BAIRROS.forEach(b=>fBairro.add(new Option(b.nome,b.nome)));
+  [...new Set([...BAIRROS.map(b=>b.nome),...IMOVEIS.map(i=>i.bairro).filter(Boolean)])].forEach(n=>fBairro.add(new Option(n,n)));
   gradeBairros.innerHTML=BAIRROS.map(b=>{const n=IMOVEIS.filter(i=>i.bairro===b.nome).length;
     return `<div class="bairro" onclick="verBairro('${b.nome}')"><h3>${b.nome}</h3><p>${b.desc}</p><div class="qtd">${n} imóve${n===1?"l":"is"} →</div></div>`}).join("");
 }
