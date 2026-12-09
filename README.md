@@ -35,5 +35,6 @@ Cada imóvel em `imoveis.json` tem estes campos:
 ```
 
 - `fin`: `"venda"` ou `"aluguel"` (no aluguel o preço é o valor mensal).
+- Imóvel de venda que também aceita locação: use `"fin": "venda"` e informe o valor mensal em `"aluguel"`.
 - Para tirar um imóvel do ar sem apagar, adicione `"ativo": false`.
 - Imóveis com `"exemplo": true` são de demonstração e fazem aparecer o aviso amarelo no topo do site.

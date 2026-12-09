@@ -33,14 +33,14 @@
   },
   {
     "cod": "VL0003",
-    "fin": "",
+    "fin": "venda",
     "tipo": "Casa de vila",
     "titulo": "Casa de vila com pé-direito duplo e quintal",
     "bairro": "Vila Mariana",
-    "preco": null,
+    "preco": 2100000,
     "quartos": 3,
     "area": 144,
-    "desc": "Casa de vila na Vila Mariana, com 3 quartos e 144 m². Sala ampla com pé-direito duplo, piso de madeira e grandes portas de vidro voltadas para um jardim interno, que garante muita luz natural. Cozinha clara com bancada em inox e espaço para refeições. Corredor com corrimão, lavabo e quartos com piso de madeira. Área de serviço independente com banheiro de serviço, quintal e escada caracol para o terraço com jardim.",
+    "desc": "Casa de vila na Vila Mariana, com 3 quartos e 144 m². Sala ampla com pé-direito duplo, piso de madeira e grandes portas de vidro voltadas para um jardim interno, que garante muita luz natural. Cozinha clara com bancada em inox e espaço para refeições. Corredor com corrimão, lavabo e quartos com piso de madeira. Área de serviço independente com banheiro de serviço, quintal e escada caracol para o terraço com jardim. Disponível para venda ou locação.",
     "fotos": [
       "01.jpg",
       "02.jpg",
@@ -60,7 +60,8 @@
       "16.jpg",
       "17.jpg",
       "18.jpg"
-    ]
+    ],
+    "aluguel": 10000
   },
   {
     "cod": "PZ101",

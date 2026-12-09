@@ -341,15 +341,24 @@ function caracteristicas(i){
   c.push(`📐 ${i.area} m²`);
   return c;
 }
-const precoHtml=i=>i.preco?`${brl(i.preco)}${i.fin==="aluguel"?" <small>/mês</small>":""}`:"Sob consulta";
-const seloHtml=i=>i.fin?`<span class="selo ${i.fin}">${i.fin==="venda"?"Venda":"Aluguel"}</span>`:"";
+/* Um imóvel de venda pode ter também valor de locação no campo "aluguel" */
+const ehVenda=i=>i.fin==="venda";
+const ehAluguel=i=>i.fin==="aluguel"||!!i.aluguel;
+const valorAluguel=i=>i.fin==="aluguel"?i.preco:i.aluguel;
+const precoHtml=i=>{
+  if(!i.preco)return "Sob consulta";
+  if(i.fin==="aluguel")return `${brl(i.preco)} <small>/mês</small>`;
+  return brl(i.preco)+(i.aluguel?`<br><small>ou ${brl(i.aluguel)}/mês para locação</small>`:"");
+};
+const finNome=i=>ehVenda(i)&&ehAluguel(i)?"Venda e locação":ehVenda(i)?"Venda":ehAluguel(i)?"Aluguel":"";
+const seloHtml=i=>finNome(i)?`<span class="selo ${ehVenda(i)?"venda":"aluguel"}">${finNome(i)}</span>`:"";
 const local=i=>i.bairro?`${i.bairro}, São Paulo`:"São Paulo";
 const taxas=i=>[i.condominio?`Condomínio: ${brl(i.condominio)}`:"",i.iptu?`IPTU: ${brl(i.iptu)}`:""].filter(Boolean).map(t=>`<div class="ref">${t}</div>`).join("");
-const finTxt=i=>i.fin==="venda"?" · Venda":i.fin==="aluguel"?" · Aluguel":"";
+const finTxt=i=>finNome(i)?` · ${finNome(i)}`:"";
 
 function filtrar(){
   const t=fTipo.value,b=fBairro.value,q=+fQuartos.value,p=+fPreco.value||Infinity;
-  const lista=IMOVEIS.filter(i=>(!finalidade||i.fin===finalidade)&&(!t||i.tipo===t)&&(!b||i.bairro===b)&&(i.quartos||0)>=q&&(p===Infinity||(i.preco&&i.preco<=p)));
+  const lista=IMOVEIS.filter(i=>(!finalidade||(finalidade==="venda"?ehVenda(i):ehAluguel(i)))&&(!t||i.tipo===t)&&(!b||i.bairro===b)&&(i.quartos||0)>=q&&(p===Infinity||((v=>v&&v<=p)(finalidade==="aluguel"?valorAluguel(i):i.preco))));
   contagem.textContent=`${lista.length} imóve${lista.length===1?"l encontrado":"is encontrados"}`;
   grade.innerHTML=lista.length?lista.map(i=>`
     <article class="card" onclick="abrirImovel('${i.cod}')">
