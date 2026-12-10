@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paez Imóveis — Imóveis na Vila Olímpia, Itaim, Brooklin, Moema, Vila Mariana e Mooca | São Paulo</title>
-<meta name="description" content="Paez Imóveis — compra, venda e locação de imóveis em São Paulo: Vila Olímpia, Itaim Bibi, Brooklin, Moema, Vila Mariana e Mooca. CRECI 48671-J.">
+<meta name="description" content="Paez Imóveis — compra, venda, locação e administração de imóveis em São Paulo: Vila Olímpia, Itaim Bibi, Brooklin, Moema, Vila Mariana e Mooca. CRECI 48671-J.">
 <link rel="icon" href="img/favicon.png">
 <style>
   :root{
@@ -99,6 +99,10 @@
   /* Sobre */
   .sobre p{color:#444;margin-top:12px}
   .difs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .administracao{background:#fff}
+  .servicos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:960px){.servicos{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.servicos{grid-template-columns:1fr}}
   .dif{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:20px}
   .dif b{display:block;margin:6px 0 4px}
   .dif span{color:var(--cinza);font-size:.9rem}
@@ -160,7 +164,8 @@
     <nav class="menu" id="menu" onclick="if(event.target.tagName==='A')this.classList.remove('aberto')">
       <a href="#imoveis">Imóveis</a>
       <a href="#bairros">Bairros</a>
-      <a href="#anuncie">Anuncie seu imóvel</a>
+      <a href="#anuncie">Cadastre seu imóvel</a>
+      <a href="#administracao">Administração</a>
       <a href="#sobre">Sobre nós</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -179,7 +184,7 @@
   </svg>
   <div class="container">
     <h1>Seu próximo endereço na <span class="grad-txt">Zona Sul e Leste</span> de São Paulo.</h1>
-    <p>Compra, venda e locação de imóveis residenciais e comerciais, com atendimento próximo de quem conhece cada rua da região.</p>
+    <p>Compra, venda, locação e administração de imóveis residenciais e comerciais, com atendimento próximo de quem conhece cada rua da região.</p>
     <div class="bairros-hero"><span>Vila Olímpia</span><span>Itaim Bibi</span><span>Brooklin</span><span>Moema</span><span>Vila Mariana</span><span>Mooca</span></div>
   </div>
 </div>
@@ -222,29 +227,43 @@
   <div class="container duas">
     <div>
       <div class="sobretitulo">Para proprietários</div>
-      <h2>Quer vender ou alugar seu imóvel?</h2>
-      <p style="opacity:.85">Receba uma avaliação gratuita, baseada em imóveis comparáveis da sua região. Cuidamos de fotos, divulgação, visitas e documentação até a assinatura.</p>
+      <h2>Quer vender, alugar ou entregar a administração do seu imóvel?</h2>
+      <p style="opacity:.85">Cadastre seu imóvel e um corretor entra em contato. Cuidamos de fotos, divulgação, visitas e documentação até a assinatura, e na locação podemos seguir administrando o contrato para você.</p>
       <ul>
-        <li>Avaliação de mercado sem custo e sem compromisso</li>
+        <li>Administração completa da locação</li>
         <li>Divulgação no site, Instagram e principais portais</li>
         <li>Visitas acompanhadas e clientes pré-qualificados</li>
         <li>Suporte com documentação e contrato</li>
       </ul>
     </div>
     <form class="cartao" onsubmit="enviarCaptacao(event)">
-      <h3>Avaliação gratuita</h3>
+      <h3>Cadastre seu imóvel</h3>
       <input name="nome" placeholder="Seu nome" required>
       <div class="linha">
         <input name="telefone" placeholder="WhatsApp" required>
-        <select name="finalidade"><option>Quero vender</option><option>Quero alugar</option></select>
+        <select name="finalidade"><option>Quero vender</option><option>Quero alugar</option><option>Quero alugar com administração</option></select>
       </div>
       <div class="linha">
         <select name="tipo"><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Comercial</option></select>
         <select name="bairro"><option>Vila Olímpia</option><option>Itaim Bibi</option><option>Brooklin</option><option>Moema</option><option>Vila Mariana</option><option>Mooca</option><option>Outro bairro</option></select>
       </div>
       <textarea name="obs" rows="3" placeholder="Conte um pouco sobre o imóvel (metragem, dormitórios, vagas...)"></textarea>
-      <button class="btn btn-laranja">Quero avaliar meu imóvel</button>
+      <button class="btn btn-laranja">Cadastrar meu imóvel</button>
     </form>
+  </div>
+</section>
+
+<section class="administracao" id="administracao">
+  <div class="container">
+    <div class="titulo"><div><div class="sobretitulo">Administração de locação</div><h2>Alugue sem dor de cabeça: nós administramos para você</h2></div></div>
+    <p style="color:#444;max-width:760px;margin-bottom:24px">Além de encontrar o inquilino, a Paez Imóveis administra a sua locação durante todo o contrato. Você acompanha tudo e recebe o aluguel sem precisar cuidar do dia a dia.</p>
+    <div class="servicos">
+      <div class="dif"><i>🔎</i><b>Inquilino certo</b><span>Divulgação, visitas e análise de cadastro do interessado.</span></div>
+      <div class="dif"><i>📝</i><b>Contrato e garantia</b><span>Elaboração do contrato e da garantia locatícia.</span></div>
+      <div class="dif"><i>💰</i><b>Cobrança e repasse</b><span>Cobrança do aluguel e repasse ao proprietário.</span></div>
+      <div class="dif"><i>🔧</i><b>Acompanhamento</b><span>Vistorias, reajustes, renovações e atendimento ao inquilino.</span></div>
+    </div>
+    <a class="btn btn-laranja" href="#anuncie" style="margin-top:24px" onclick="document.querySelector('[name=finalidade]').value='Quero alugar com administração'">Quero que administrem meu imóvel</a>
   </div>
 </section>
 
@@ -260,7 +279,7 @@
     <div class="difs">
       <div class="dif"><i>📍</i><b>Especialistas na região</b><span>Atuação concentrada em 6 bairros de São Paulo.</span></div>
       <div class="dif"><i>🤝</i><b>Atendimento direto</b><span>Um corretor dedicado do início ao fim.</span></div>
-      <div class="dif"><i>📊</i><b>Preço certo</b><span>Avaliação com base em dados reais de mercado.</span></div>
+      <div class="dif"><i>📊</i><b>Preço certo</b><span>Valor definido com base em dados reais de mercado.</span></div>
       <div class="dif"><i>📄</i><b>Segurança jurídica</b><span>Apoio com documentação e contrato.</span></div>
     </div>
   </div>
@@ -271,7 +290,7 @@
     <div class="rodape">
       <div>
         <img src="img/logo.png" alt="Paez Imóveis">
-        <p style="margin-top:10px">Compra, venda e locação de imóveis em São Paulo/SP.<br>CRECI 48671-J</p>
+        <p style="margin-top:10px">Compra, venda, locação e administração de imóveis em São Paulo/SP.<br>CRECI 48671-J</p>
       </div>
       <div>
         <h4>Contato</h4>
@@ -415,7 +434,7 @@ document.addEventListener("keydown",e=>{
 
 function enviarCaptacao(e){
   e.preventDefault();const f=new FormData(e.target);
-  window.open(zap(`Olá! Quero uma avaliação gratuita do meu imóvel.\nNome: ${f.get("nome")}\nWhatsApp: ${f.get("telefone")}\n${f.get("finalidade")}: ${f.get("tipo")} em ${f.get("bairro")}\n${f.get("obs")||""}`),"_blank");
+  window.open(zap(`Olá! Quero cadastrar meu imóvel.\nNome: ${f.get("nome")}\nWhatsApp: ${f.get("telefone")}\n${f.get("finalidade")}: ${f.get("tipo")} em ${f.get("bairro")}\n${f.get("obs")||""}`),"_blank");
 }
 
 document.querySelectorAll(".aba").forEach(a=>a.onclick=()=>{document.querySelectorAll(".aba").forEach(x=>x.classList.remove("ativa"));a.classList.add("ativa");finalidade=a.dataset.fin;filtrar()});
