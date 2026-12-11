@@ -64,6 +64,36 @@
     "aluguel": 10000
   },
   {
+    "cod": "AP0009",
+    "fin": "venda",
+    "tipo": "Apartamento",
+    "titulo": "Apartamento com 3 dormitórios na Rua Fadlo Haidar",
+    "bairro": "Vila Olímpia",
+    "preco": 1600000,
+    "aluguel": 7900,
+    "condominio": 1722,
+    "iptu": 350,
+    "quartos": 3,
+    "suites": 1,
+    "banheiros": 3,
+    "vagas": 1,
+    "area": 96,
+    "desc": "Apartamento de 96 m² na Rua Fadlo Haidar, em uma das melhores localizações da Vila Olímpia. São 3 dormitórios, sendo 1 suíte, e um deles é reversível para escritório ou sala de TV. Sala ampla com varanda e boa luz natural, cozinha com armários planejados, dependência de empregada, ar-condicionado e piso em porcelanato. Em excelente estado de conservação, com 1 vaga de garagem. O condomínio tem piscina e playground e aceita pet. Perto dos principais centros empresariais, restaurantes, supermercados, academias e shoppings. Locação: R$ 7.900/mês (pacote com condomínio e IPTU: R$ 9.972/mês).",
+    "fotos": [
+      "01.jpg",
+      "02.jpg",
+      "03.jpg",
+      "04.jpg",
+      "05.jpg",
+      "06.jpg",
+      "07.jpg",
+      "08.jpg",
+      "09.jpg",
+      "10.jpg",
+      "11.jpg"
+    ]
+  },
+  {
     "cod": "PZ101",
     "fin": "venda",
     "tipo": "Apartamento",
